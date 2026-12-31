@@ -126,6 +126,9 @@ nav a:hover:before { content:""; background:var(--signal); width:6px; height:6px
 }
 .frame { position:relative; background:#191919; isolation:isolate }
 .slide { display:block }
+.slide,.viewer img { touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-drag:none }
+.slide img { -webkit-user-drag:none }
+.frame { overflow:hidden }
 .slide img { aspect-ratio:16/9; object-fit:contain }
 .slide img[src$="heat-death-11-signal.webp"] { object-fit:cover; object-position:50% 50% }
 .slide img[src$="heat-death-11-orbit.webp"] { object-fit:cover; object-position:50% 0 }
@@ -165,8 +168,8 @@ nav a:hover:before { content:""; background:var(--signal); width:6px; height:6px
 }
 .controls button:hover,.controls button:focus-visible { background:#ffffff47; outline-offset:-3px }
 .controls:before { content:""; position:absolute; margin-left:51px; background:#fffd; height:18px; width:1px }
-#works,#journal,footer { border-top:1px solid var(--ink); padding:27px 0 52px; position:relative }
-#works:before,#journal:before {
+#works,#journal,#cuts,footer { border-top:1px solid var(--ink); padding:27px 0 52px; position:relative }
+#works:before,#journal:before,#cuts:before {
   content:""; position:absolute; top:-5px; height:9px; left:0; right:0;
   background:linear-gradient(var(--signal),var(--signal)) 3% 2px/23px 3px no-repeat,
     linear-gradient(var(--ink),var(--ink)) 24% bottom/34px 1px no-repeat,
@@ -174,7 +177,7 @@ nav a:hover:before { content:""; background:var(--signal); width:6px; height:6px
 }
 h2 { font:bold clamp(34px,3.8vw,44px)/1.2 var(--mono); letter-spacing:-.045em; gap:18px; margin-bottom:19px }
 h2 small { font:700 15px var(--mono); letter-spacing:.03em }
-#works h2:after,#journal h2:after {
+#works h2:after,#journal h2:after,#cuts h2:after {
   content:""; flex:1; height:18px; background:var(--tone);
   clip-path:polygon(12px 0,100% 0,100% 100%,0 100%);
   mask-image:linear-gradient(90deg,black,transparent 80%);
@@ -211,6 +214,56 @@ article figure img { outline:1px solid #0003 }
 article h1,.empty h1 { font-size:clamp(34px,5vw,62px); line-height:1.25; letter-spacing:-.06em; margin:26px 0 14px; font-weight:900 }
 article .meta { margin-bottom:30px }
 article figure { margin:28px 0 }
+.enlarge {
+  display:block; padding:0; border:0; background:none; width:100%; cursor:zoom-in;
+}
+html:has(.viewer[open]) { overflow:hidden }
+.viewer {
+  box-sizing:border-box; background:#111; color:white; border:0; padding:0;
+  width:100%; height:100%; max-width:none; max-height:none; overflow:hidden;
+}
+.viewer[open] { display:grid; grid-template-rows:minmax(0,1fr) auto }
+.viewer::backdrop { background:#111 }
+.viewer img { object-fit:contain; height:100%; min-height:0 }
+.viewer .console { position:relative; padding:0 8px env(safe-area-inset-bottom) 16px; gap:12px }
+.viewer .close {
+  font:inherit; color:inherit; border:0; background:none; min-height:48px; padding-inline:14px; cursor:pointer;
+}
+.video { margin:24px auto; scroll-margin:16px }
+.video iframe {
+  display:block; width:100%; aspect-ratio:16/9; min-height:200px; border:0; background:#171717;
+}
+.video.portrait { width:min(100%,420px,46svh); min-width:min(100%,220px) }
+.video.portrait iframe { aspect-ratio:9/16 }
+.video a { display:flex; align-items:center; justify-content:flex-end; min-height:44px; font-size:14px }
+.cuts-link { display:inline-flex; align-items:center; min-height:44px; font-weight:700; font-size:15px }
+.cuts-link:hover { color:#943000 }
+.webtoon .copy .cuts-link + .actions { margin-top:6px }
+#cuts { scroll-margin-top:16px }
+article #cuts { margin-top:32px; padding-bottom:8px }
+#cuts h2 { font-size:clamp(24px,3vw,36px); margin-bottom:4px }
+.cuts-series { margin-bottom:13px; font-size:14px; color:var(--muted) }
+.clips {
+  display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 48px)/5); gap:12px;
+  overflow-x:auto; scroll-snap-type:x mandatory; padding-block:4px 10px; scrollbar-width:thin;
+}
+.cut { min-width:0; scroll-snap-align:start; line-height:1.4 }
+.cut:focus-visible { outline-offset:-3px }
+.poster { display:block; position:relative; overflow:hidden; background:#151515; margin-bottom:10px }
+.poster img { aspect-ratio:2/3; object-fit:cover }
+.poster .strip { inset:auto auto 0 0; min-height:32px; background:#121212cc }
+.cut:hover .strip,.cut:focus-visible .strip { background:var(--signal); color:#111 }
+.screen { padding:0; border:none; background:#151515; color:#fff; width:min(94vw,46svh); max-height:96dvh }
+.screen::backdrop { background:#000d }
+html:has(.screen[open]) { overflow:hidden }
+.screen .video { margin:0 }
+.screen iframe { aspect-ratio:9/16; max-height:calc(94dvh - 100px) }
+.screen header { display:flex; justify-content:space-between; align-items:center; padding-left:14px }
+.screen button { min-height:48px; padding-inline:14px; color:white; border:0; background:transparent; cursor:pointer; white-space:nowrap }
+.screen .video a { padding-inline:14px }
+@media(max-width:900px) {
+  .clips { grid-auto-columns:clamp(145px,42%,215px) }
+}
 figcaption { font-weight:400; font-size:13px; padding:8px 0; color:var(--muted); justify-content:space-between; gap:16px; border-bottom:1px solid var(--line) }
 .body { font-size:18px; line-height:1.9; white-space:pre-wrap }
 .empty .button { margin-top:30px; width:fit-content }
@@ -249,7 +302,7 @@ figcaption { font-weight:400; font-size:13px; padding:8px 0; color:var(--muted);
   .controls button { width:48px }
   .controls:before { margin-left:47px }
   .spec { font-size:10px; top:5px; right:6px }
-  #works,#journal,footer { padding:22px 0 36px }
+  #works,#journal,#cuts,footer { padding:22px 0 36px }
   h2 { margin-bottom:14px; gap:12px }
   .entries { grid-template-columns:minmax(0,1fr) }
   .row { grid-template-columns:minmax(0,1fr) auto 20px; gap:5px 12px }
