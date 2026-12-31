@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DUMP · 3D 배경 제작 과정 · 동쪽에서 비추는</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Space+Grotesk:wght@700&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/gallery.js" defer></script>
+</head>
+<body id="top">
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>동쪽에서 비추는</a>
+    <nav aria-label="주 메뉴"><a href="dump.html">DUMP</a><a href="environment.html">Making</a><a href="index.html#works">Works</a><a href="comic.html">Comics</a><a href="index.html#social">Social</a><a href="#contact">Contact ↗</a></nav>
+    <details class="mobile"><summary aria-label="메뉴"><span></span></summary><nav aria-label="모바일 메뉴"><a href="dump.html">DUMP</a><a href="environment.html">Making</a><a href="index.html#works">Works</a><a href="comic.html">Comics</a><a href="index.html#social">Social</a><a href="#contact">Contact ↗</a></nav></details>
+  </div>
+</header>
+<main class="wrap"><article class="making">
+    <div class="crumb"><a href="index.html">← 홈으로</a><a href="dump.html">《DUMP》 작품 소개</a></div>
+    <h1>DUMP · 3D 배경 제작 과정</h1>
+    <div class="meta">3D ENVIRONMENT MAKING · 2인 공동 졸업작품</div>
+    <dl class="spec-grid">
+      <div><dt>담당 범위</dt><dd>배경 모델링 · 씬 구성 · 카메라 · 라이팅</dd></div>
+      <div><dt>사용 도구</dt><dd>Maya · Substance 3D Painter · Unreal Engine · Python · Blueprint</dd></div>
+      <div><dt>수록 범위</dt><dd>주인공 아지트(메인) · 뒷골목 모듈화·자동화 · LA 도심 블로킹·차량</dd></div>
+    </dl>
+    <nav class="toc" aria-label="제작 과정 목차">
+      <a href="#hideout">01 아지트 기획·프랍</a>
+      <a href="#lighting">02 라이팅 전후 비교</a>
+      <a href="#street">03 뒷골목·자동화 툴</a>
+      <a href="#downtown">04 LA 도심·차량</a>
+    </nav>
+    <figure>
+      <img src="assets/img/dump-workshop.webp" alt="작업대에 놓인 오토바이와 정비소 안쪽에 앉은 인물" width="1133" height="637">
+      <figcaption><span>FINAL RENDER · 주인공 아지트</span><span>차고 · 생활공간 · 맨케이브</span></figcaption>
+    </figure>
+
+    <section class="chapter" id="hideout">
+      <div class="label">01 / HIDEOUT · BLOCKOUT &amp; PROPS</div>
+      <h2>주인공 아지트 — 공간 설계와 프랍</h2>
+      <p class="body">주인공의 생활공간은 차고, 생활공간, 방(맨케이브) 세 구역으로 나눴습니다. 프리프로덕션 기간이 짧은 여건에서 에셋 제작이 병목이 되지 않도록, 언리얼 엔진의 실시간 렌더링으로 실사 촬영처럼 앵글을 탐색할 수 있는 ‘카메라가 걸릴 만한 공간’을 함께 구상했습니다.
+
+제작 중간마다 35mm·50mm 표준 화각 카메라 시선으로 공간을 점검하며, 후반 촬영에서 다양한 구도를 선택할 수 있도록 실사 개연성에 맞춰 배치했습니다.</p>
+      <div class="pair-grid">
+        <figure>
+      <img src="assets/img/env-hideout-plan.webp" alt="골목길과 연결된 차고, 생활공간, 방 3구역 초기 평면 스케치" width="447" height="331" loading="lazy">
+      <figcaption><span>초기 평면 스케치</span><span>3구역 동선 분할</span></figcaption>
+    </figure>
+        <figure>
+      <img src="assets/img/env-hideout-blockout.webp" alt="Maya에서 공간 비율과 가구 배치를 잡은 아지트 블록아웃 뷰포트" width="532" height="267" loading="lazy">
+      <figcaption><span>Maya 블록아웃</span><span>비율·동선 1차 검증</span></figcaption>
+    </figure>
+      </div>
+      <figure>
+      <img src="assets/img/env-hideout-cameras.webp" alt="35mm와 50mm 표준 화각으로 점검한 아지트 내부 8개 카메라 앵글 뷰포트" width="784" height="896" loading="lazy">
+      <figcaption><span>카메라 앵글 탐색</span><span>35mm · 50mm 표준 화각 8컷</span></figcaption>
+    </figure>
+
+      <h3>차고 프랍 에셋 시트</h3>
+      <p class="body">모든 에셋은 Maya에서 모델링하고 Substance 3D Painter에서 텍스처 작업을 마친 뒤, 언리얼 엔진에서 데칼로 디테일을 더했습니다. 오토바이 질주가 취미인 주인공의 성격을 드러내기 위해 기름때 묻은 목제 선반, 구석구석 붙은 레이싱 팀 스티커와 데칼, 오토바이를 오르내리며 바퀴 자국을 따라 마모된 흔적을 집중적으로 묘사했습니다.</p>
+      <figure class="sheet">
+      <img src="assets/img/env-garage-props.webp" alt="어두운 배경 위에 정리한 정비소·차고 소품 35종 에셋 시트" width="1500" height="1053" loading="lazy">
+      <figcaption><span>차고 프랍 35종</span><span>Maya · Substance 3D Painter</span></figcaption>
+    </figure>
+    </section>
+
+    <section class="chapter" id="lighting">
+      <div class="label">02 / LIGHTING · PROBLEM &amp; SOLUTION</div>
+      <h2>언리얼 첫 포팅에서 최종 라이팅까지</h2>
+      <p class="body">텍스처와 머터리얼을 연결한 프랍을 언리얼 엔진에 처음 불러왔을 때 기술적 오류는 없었지만, 모든 에셋이 평면적이고 어색해 보였습니다. 작업을 지켜본 동료들의 “덜 만든 게임 같다”는 한마디를 계기로 원인을 분석하며 라이팅을 처음부터 다시 설계했습니다.</p>
+      <div class="principles">
+        <h3>라이팅 조정 5원칙</h3>
+        <ol>
+          <li>모든 곳을 밝게 하지 않는다.</li>
+          <li>어둠과 밝음의 비율을 고려한다.</li>
+          <li>장면의 의도와 시선의 흐름을 신경 쓴다.</li>
+          <li>따뜻함과 차가움의 색온도 대비를 만든다.</li>
+          <li>빛과 어둠이 물체의 형태를 자연스럽게 드러내도록 배치한다.</li>
+        </ol>
+      </div>
+      <div class="compare">
+        <figure>
+      <img src="assets/img/env-before-garage.webp" alt="균일하고 밝게 떠 보이는 차고 언리얼 첫 포팅 화면" width="1440" height="820" loading="lazy">
+      <figcaption><span class="tag">BEFORE</span><span>언리얼 첫 포팅 · 차고</span></figcaption>
+    </figure>
+        <figure>
+      <img src="assets/img/env-after-garage.webp" alt="암부와 따뜻한 주광으로 대비를 살린 차고 라이팅 적용 화면" width="1440" height="782" loading="lazy">
+      <figcaption><span class="tag on">AFTER</span><span>라이팅 적용 · 차고</span></figcaption>
+    </figure>
+      </div>
+      <div class="compare">
+        <figure>
+      <img src="assets/img/env-before-mancave.webp" alt="그림자 대비 없이 평면적으로 보이는 맨케이브 첫 포팅 화면" width="1440" height="819" loading="lazy">
+      <figcaption><span class="tag">BEFORE</span><span>언리얼 첫 포팅 · 맨케이브</span></figcaption>
+    </figure>
+        <figure>
+      <img src="assets/img/env-after-mancave.webp" alt="어둠과 국소 광원으로 밀도를 잡은 맨케이브 라이팅 적용 화면" width="1440" height="821" loading="lazy">
+      <figcaption><span class="tag on">AFTER</span><span>라이팅 적용 · 맨케이브</span></figcaption>
+    </figure>
+      </div>
+      <p class="body">작중 핵심 장치인 오토바이와 사고 소식을 알리는 스마트 디스플레이에는 상반된 색온도를 부여했습니다. 오토바이에는 시선이 집중되도록 따뜻한 조명을 배치하고, 주인공에게 부정적이고 경각심을 주는 디스플레이에는 차가운 푸른 빛을 두어 대비를 만들었습니다.</p>
+      <div class="pair-grid">
+        <figure>
+      <img src="assets/img/env-after-contrast.webp" alt="따뜻한 빛이 비추는 오토바이와 푸른 빛의 스마트 디스플레이 대비 컷" width="1440" height="803" loading="lazy">
+      <figcaption><span>색온도 대비</span><span>따뜻한 오토바이 vs 푸른 디스플레이</span></figcaption>
+    </figure>
+        <figure>
+      <img src="assets/img/env-after-bike.webp" alt="블라인드 사이로 들어오는 빛줄기와 어둠으로 형태를 강조한 오토바이 클로즈업" width="1440" height="806" loading="lazy">
+      <figcaption><span>형태와 음영</span><span>블라인드 광원 · 헬멧 디테일</span></figcaption>
+    </figure>
+      </div>
+      <figure>
+      <img src="assets/img/env-final-mancave.webp" alt="기억 삭제 기술 뉴스 화면과 생활 소품을 더해 마무리한 맨케이브 최종 컷" width="738" height="308" loading="lazy">
+      <figcaption><span>FINAL · 맨케이브 마무리</span><span>폭주족 서사 소품 · TV 화면 추가</span></figcaption>
+    </figure>
+    </section>
+
+    <section class="chapter" id="street">
+      <div class="label">03 / STREET · MODULARITY &amp; PYTHON TOOL</div>
+      <h2>뒷골목 — 콘티 매칭 · 모듈화 · 자동화</h2>
+      <p class="body">콘티에 등장하는 주요 사건(주인공의 아지트, 첫 번째 교통사고, 두 번째 교통사고)을 정확히 담아내기 위해 Maya에서 동선과 블록아웃을 사전에 테스트하며 건물을 설계했습니다.</p>
+      <div class="pair-grid">
+        <figure>
+      <img src="assets/img/env-street-map.webp" alt="주인공의 아지트와 첫 번째·두 번째 교통사고 위치를 표시한 길거리 동선 블록아웃" width="678" height="480" loading="lazy">
+      <figcaption><span>사건별 동선 배치도</span><span>아지트 · 교통사고 지점</span></figcaption>
+    </figure>
+        <figure>
+      <img src="assets/img/env-street-conti.webp" alt="스토리보드 콘티 선화 4컷과 Maya 블록아웃 4컷을 1대1로 대조한 화면" width="1008" height="1058" loading="lazy">
+      <figcaption><span>콘티 ↔ 블록아웃 대조</span><span>카메라 구도 사전 검증</span></figcaption>
+    </figure>
+      </div>
+
+      <h3>층 단위 모듈 건물 21종</h3>
+      <p class="body">정감 있는 유럽 뒷골목을 목표로, 날씨에 풍화되어 페인트가 벗겨진 목제 프레임과 빗물·먼지 얼룩이 흐른 벽돌 및 회벽면을 주요 텍스처 포인트로 잡았습니다. 창문과 건물은 층 단위로 모듈화해 언리얼 환경에서 층수를 유연하게 조절하고 반복 배치할 수 있도록 구성했습니다.</p>
+      <figure class="sheet">
+      <img src="assets/img/env-street-modules.webp" alt="어두운 배경 위에 정리한 층 단위 모듈화 뒷골목 건물 21종 시트" width="1429" height="1104" loading="lazy">
+      <figcaption><span>뒷골목 모듈 건물 21종</span><span>층 단위 조합 · 데칼 보강</span></figcaption>
+    </figure>
+
+      <h3>머터리얼 자동 연결 Python 스크립트 &amp; 언리얼 배치</h3>
+      <p class="body">언리얼 포팅 단계에서 머터리얼과 텍스처가 수백 종에 달하자, 반복 수작업을 줄이고 씬 디테일에 시간을 확보하기 위해 Codex를 활용해 텍스처–머터리얼 자동 연결 Python 스크립트(Material Auto Setup)를 작성해 적용했습니다.</p>
+      <div class="pair-grid">
+        <figure>
+      <img src="assets/img/env-street-overview.webp" alt="언리얼 엔진에 모듈 건물들을 조합해 배치한 뒷골목 전체 조감도" width="561" height="311" loading="lazy">
+      <figcaption><span>전체 거리 배치</span><span>언리얼 엔진 조감도</span></figcaption>
+    </figure>
+        <figure class="sheet narrow">
+      <img src="assets/img/env-tool-autosetup.webp" alt="머터리얼 인스턴스 폴더와 텍스처 폴더를 선택해 자동 연결하는 Material Auto Setup 툴 UI" width="260" height="302" loading="lazy">
+      <figcaption><span>Python 자동화 툴</span><span>Material Auto Setup (Codex 활용)</span></figcaption>
+    </figure>
+      </div>
+      <div class="video-card" id="video">
+        <div class="video-copy">
+          <div class="label">DEMO VIDEO · YOUTUBE</div>
+          <strong>언리얼 ORM 자동텍스쳐 연결 바이브코딩</strong>
+          <p>수백 종의 ORM 텍스처와 머터리얼 인스턴스를 Editor Utility Widget으로 자동 연결하는 실제 시연 영상입니다.</p>
+        </div>
+        <a class="button primary" href="https://www.youtube.com/watch?v=GZO18LLhY7U"><span>YouTube에서 시연 영상 보기</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3h13v13" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      </div>
+      <figure>
+      <img src="assets/img/env-street-unreal.webp" alt="언리얼 엔진에 포팅해 각 구간별 구도와 빛을 점검한 뒷골목 6개 시점" width="1184" height="1004" loading="lazy">
+      <figcaption><span>언리얼 포팅 및 배치</span><span>구간별 6개 시점 테스트</span></figcaption>
+    </figure>
+    </section>
+
+    <section class="chapter" id="downtown">
+      <div class="label">04 / DOWNTOWN · OPTIMIZATION &amp; VEHICLES</div>
+      <h2>LA 도심 — 카메라 블로킹 최적화와 차량</h2>
+      <p class="body">무한히 뻗은 시내 거리를 모두 실제 메시로 제작하는 것은 일정과 사양 면에서 비효율적이었습니다. 35mm 카메라 화각으로 시야 범위를 먼저 잡은 뒤, 소실점에 가까워져 화면에서 몇 픽셀만 차지하는 원경 구간은 이미지 플랜과 포그로 마감해 렌더링 시간을 절약했습니다.
+
+도심의 생동감은 전조등과 차체 반사가 동적으로 변하는 주행 차량, 그리고 Unreal MetaHuman과 FAB 무료 군중 에셋에 Idle 애니메이션을 부여해 채웠습니다.</p>
+      <dl class="asset-split">
+        <div><dt>직접 제작</dt><dd>아지트 구조·차고 프랍 35종, 뒷골목 모듈 건물 21종, LA 주요 건물, 주행 차량 3종(모델 3 · SUV · 지프 랭글러)</dd></div>
+        <div><dt>재사용 · 최적화</dt><dd>층 단위 건물 모듈 조합, 차량 3종 다색 머터리얼 바리에이션, 원경 이미지 플랜 + 포그</dd></div>
+        <div><dt>외부 에셋</dt><dd>도심 보행 군중 (Unreal MetaHuman · FAB 무료 인체 에셋 + Idle 애니메이션)</dd></div>
+      </dl>
+      <div class="pair-grid">
+        <figure>
+      <img src="assets/img/env-city-fov.webp" alt="35mm 카메라 시야각과 양 끝 원경 이미지 플랜 위치를 표시한 LA 도심 평면 배치도" width="974" height="436" loading="lazy">
+      <figcaption><span>35mm 카메라 블로킹</span><span>양 끝 원경 이미지 플랜 배치</span></figcaption>
+    </figure>
+        <figure>
+      <img src="assets/img/env-city-vanishing.webp" alt="실제 카메라 시점에서 소실점 원경에 이미지 플랜과 포그가 적용된 구역을 표시한 화면" width="882" height="488" loading="lazy">
+      <figcaption><span>소실점 원경 처리</span><span>이미지 플랜 · 포그 적용 구역</span></figcaption>
+    </figure>
+      </div>
+      <figure>
+      <img src="assets/img/env-city-crowd.webp" alt="LA 도심 거리의 생기를 채우기 위해 구성한 MetaHuman과 FAB 무료 보행 군중 에셋" width="813" height="480" loading="lazy">
+      <figcaption><span>외부 군중 에셋</span><span>MetaHuman · FAB + Idle 애니메이션</span></figcaption>
+    </figure>
+
+      <h3>주행 차량 3종 · 와이어프레임 · 바퀴 자동 회전 블루프린트</h3>
+      <p class="body">폭주족 주인공이 달리는 차 사이를 가로지르는 장면을 위해, LA 거리에 여러 번 등장해도 자연스러운 차량 3종(테슬라 모델 3, 도요타 RAV4, 지프 랭글러 4도어)을 선정해 직접 모델링하고 색상 바리에이션을 구성했습니다.
+
+첫 차량(모델 3) 작업에서 실제 자동차의 조립 패널 라인을 따라 면을 분할하면 UV와 텍스처의 거친 단면을 자연스럽게 숨길 수 있다는 점을 배웠고, 후속 차종부터 면의 전개와 분할을 계획적으로 설계했습니다. 또한 애니메이션 파트의 부담을 줄이기 위해 차량 이동값만 입력하면 이동 거리에 맞춰 바퀴가 자동으로 구르도록 Codex로 언리얼 블루프린트를 작성해 적용했습니다.</p>
+      <figure>
+      <img src="assets/img/env-car-model3-wip.webp" alt="테슬라 모델 3 패널 분할 모델링과 후면·전면 언리얼 렌더" width="1113" height="268" loading="lazy">
+      <figcaption><span>테슬라 모델 3</span><span>패널 라인 기준 면 분할 · UV 심 은폐</span></figcaption>
+    </figure>
+      <div class="pair-grid">
+        <figure>
+      <img src="assets/img/env-car-model3-colors.webp" alt="검정, 회색, 흰색 세 가지 도장으로 바리에이션한 테슬라 모델 3" width="650" height="335" loading="lazy">
+      <figcaption><span>모델 3 색상 바리에이션</span><span>반복감 최소화</span></figcaption>
+    </figure>
+        <figure>
+      <img src="assets/img/env-car-blueprint.webp" alt="차량 이동 거리에 연동해 바퀴 회전을 자동화한 언리얼 엔진 블루프린트 노드 그래프" width="646" height="272" loading="lazy">
+      <figcaption><span>바퀴 자동 회전 블루프린트</span><span>Codex 활용 · 애니메이션 공수 절감</span></figcaption>
+    </figure>
+      </div>
+      <div class="pair-grid">
+        <figure>
+      <img src="assets/img/env-car-suv.webp" alt="SUV 차량의 다각도 와이어프레임 토폴로지와 세 가지 색상 바리에이션 렌더" width="940" height="696" loading="lazy">
+      <figcaption><span>SUV 와이어프레임 &amp; 바리에이션</span><span>토폴로지 · 3색 머터리얼</span></figcaption>
+    </figure>
+        <figure>
+      <img src="assets/img/env-car-jeep.webp" alt="지프 랭글러 4도어 와이어프레임 토폴로지와 전·측·후면 3색 바리에이션 렌더" width="916" height="942" loading="lazy">
+      <figcaption><span>지프 랭글러 4도어</span><span>와이어프레임 · 3색 전·측·후면</span></figcaption>
+    </figure>
+      </div>
+      <figure>
+      <img src="assets/img/dump-avenue.webp" alt="해 질 무렵 골든아워 조명과 네온 반사, 주행 차량 3종이 결합된 LA 도심 최종 컷" width="1146" height="480" loading="lazy">
+      <figcaption><span>FINAL RENDER · LA 도심</span><span>골든아워 · 전조등·네온 동적 반사</span></figcaption>
+    </figure>
+    </section>
+
+    <div class="actions"><a class="button primary" href="dump.html"><span>《DUMP》 작품 소개</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3h13v13" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><a class="button" href="https://comic.naver.com/challenge/detail?titleId=830729&amp;no=11"><span>열역학적 죽음 11화 읽기</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3h13v13" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><a class="button" href="index.html"><span>홈으로</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3h13v13" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><a class="button" href="#contact"><span>연락처</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3h13v13" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+  </article></main>
+<footer id="contact"><div class="wrap">
+  <h2>Contact <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3h13v13" fill="none" stroke="currentColor" stroke-width="2"/></svg></h2>
+  <p>만화를 그리고, 애니메이션 속 공간을 만듭니다.</p>
+  <div class="bar">
+    <a href="https://www.instagram.com/eastshine0001/">@eastshine0001 ↗</a>
+    <a class="up" href="#top">맨 위로 ↑</a>
+  </div>
+</div></footer>
+</body>
+</html>
