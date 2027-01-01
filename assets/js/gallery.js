@@ -75,14 +75,52 @@ document.querySelectorAll('.drawing').forEach((gallery,galleryIndex) => {
   const slides = gallery.querySelectorAll('.slide')
   const segments = gallery.querySelectorAll('.segments i')
   const counter = gallery.querySelector('output')
+  const warmed = new Map()
   let index = 0
   let timer = 0
+  let cancelAnim = null
+  let moveToken = 0
   let userPaused = reducedMotion.matches
   let hovering = false
   let focused = false
   let dragging = false
   let inView = typeof IntersectionObserver === 'undefined'
   let firstRun = true
+
+  gallery.classList.add('ready')
+  slides.forEach((slide,i) => {
+    slide.classList.toggle('active',i === 0)
+    slide.inert = i !== 0
+  })
+
+  function warm(idx) {
+    const img = slides[idx]?.querySelector('img')
+    if (!img) return Promise.resolve()
+    const src = img.currentSrc || img.src
+    if (!warmed.has(src)) {
+      const loader = new Image()
+      loader.src = src
+      const ready = loader.decode
+        ? loader.decode().catch(() => {})
+        : new Promise(resolve => {
+          if (loader.complete) return resolve()
+          loader.onload = loader.onerror = resolve
+        })
+      warmed.set(src,ready)
+    }
+    return warmed.get(src)
+  }
+
+  function decodeImg(img) {
+    if (!img) return Promise.resolve()
+    img.loading = 'eager'
+    if (img.decode) return img.decode().catch(() => {})
+    if (img.complete) return Promise.resolve()
+    return new Promise(resolve => {
+      img.addEventListener('load',resolve,{once:true})
+      img.addEventListener('error',resolve,{once:true})
+    })
+  }
 
   function stop() {
     clearTimeout(timer)
@@ -95,13 +133,19 @@ document.querySelectorAll('.drawing').forEach((gallery,galleryIndex) => {
   function schedule(delay = autoplayDelay) {
     stop()
     if (!canRun()) return
+    warm((index + 1) % slides.length)
     const wait = firstRun ? delay + galleryIndex * 1800 : delay
     timer = setTimeout(() => {
       timer = 0
       if (!canRun()) return
       firstRun = false
-      move(1,true)
-      schedule()
+      const nextIdx = (index + 1) % slides.length
+      const token = ++moveToken
+      warm(nextIdx).then(() => {
+        if (token !== moveToken || !canRun()) return
+        applyMove(1,true)
+        schedule()
+      })
     },wait)
   }
   function sync() {
@@ -109,23 +153,89 @@ document.querySelectorAll('.drawing').forEach((gallery,galleryIndex) => {
       if (!timer) schedule()
     } else stop()
   }
-  function move(step,auto = false) {
+  function applyMove(step,auto = false) {
+    const nextIdx = (index + step + slides.length) % slides.length
+    if (nextIdx === index) return
     const focusSlide = document.activeElement === slides[index]
-    gallery.dataset.moved = ''
-    slides[index].hidden = true
+    const next = slides[nextIdx]
+
     segments[index].classList.remove('lit')
-    index = (index + step + slides.length) % slides.length
-    slides[index].hidden = false
-    if (focusSlide) slides[index].focus({preventScroll:true})
+    index = nextIdx
     segments[index].classList.add('lit')
     counter.setAttribute('aria-live',auto ? 'off' : 'polite')
     counter.textContent = pad(index + 1) + ' / ' + pad(slides.length)
+
+    const token = ++moveToken
+    // Unhide behind current active slide (opacity:0, z-index:0) so mobile WebKit decodes its GPU texture before reveal
+    if (!next.classList.contains('active') && !next.classList.contains('leaving')) {
+      next.hidden = false
+    }
+    const nextImg = next.querySelector('img')
+    const reveal = () => {
+      if (token !== moveToken) return
+      const prev = [...slides].find(s => s.classList.contains('active')) ||
+        [...slides].find(s => s.classList.contains('leaving'))
+      cancelAnim?.()
+      cancelAnim = null
+
+      for (const slide of slides) {
+        if (slide !== prev && slide !== next) {
+          slide.classList.remove('active','leaving','fade')
+          slide.hidden = true
+          slide.inert = true
+        }
+      }
+
+      next.hidden = false
+      next.inert = false
+      next.classList.remove('leaving','fade')
+
+      if (reducedMotion.matches || !prev || prev === next) {
+        if (prev && prev !== next) {
+          prev.classList.remove('active','leaving','fade')
+          prev.hidden = true
+          prev.inert = true
+        }
+        next.classList.add('active')
+      } else {
+        prev.classList.remove('active','fade')
+        prev.classList.add('leaving')
+        prev.inert = true
+        const finish = () => {
+          next.removeEventListener('animationend',finish)
+          next.removeEventListener('animationcancel',finish)
+          cancelAnim = null
+          next.classList.remove('fade')
+          if (prev.classList.contains('leaving') && !prev.classList.contains('active')) {
+            prev.classList.remove('leaving')
+            prev.hidden = true
+          }
+        }
+        next.addEventListener('animationend',finish)
+        next.addEventListener('animationcancel',finish)
+        cancelAnim = () => {
+          next.removeEventListener('animationend',finish)
+          next.removeEventListener('animationcancel',finish)
+          next.classList.remove('fade')
+        }
+        next.classList.add('active','fade')
+      }
+
+      if (focusSlide) next.focus({preventScroll:true})
+      warm((index + 1) % slides.length)
+    }
+
+    decodeImg(nextImg).then(reveal)
     if (!auto) {
       firstRun = false
       schedule()
     }
   }
-  bindControls(gallery,step => move(step,false),active => {
+  function move(step) {
+    moveToken++
+    applyMove(step,false)
+  }
+  bindControls(gallery,move,active => {
     dragging = active
     sync()
   })
@@ -249,13 +359,15 @@ if (clips && typeof HTMLDialogElement !== 'undefined') {
   clips.addEventListener('click',event => {
     const link = event.target.closest('a[data-embed]')
     if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
+    const embed = link.dataset.embed || ''
+    if (!embed.startsWith('https://www.youtube-nocookie.com/embed/')) return
     event.preventDefault()
     const frame = document.createElement('iframe')
     frame.title = link.querySelector('b').textContent
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
     frame.allowFullscreen = true
     frame.referrerPolicy = 'strict-origin-when-cross-origin'
-    frame.src = link.dataset.embed + '&autoplay=1'
+    frame.src = embed + '&autoplay=1'
     player.querySelector('b').textContent = frame.title
     player.querySelector('a').href = link.href
     player.showModal()
