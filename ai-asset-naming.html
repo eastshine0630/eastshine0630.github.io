@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Asset Naming · 동쪽에서 비추는</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Space+Grotesk:wght@700&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/gallery.js" defer></script>
+</head>
+<body id="top">
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>동쪽에서 비추는</a>
+    <nav aria-label="주 메뉴"><a href="dump.html">DUMP</a><a href="environment.html">Making</a><a href="index.html#works">Works</a><a href="comic.html">Comics</a><a href="index.html#social">Social</a><a href="#contact">Contact ↗</a></nav>
+    <details class="mobile"><summary aria-label="메뉴"><span></span></summary><nav aria-label="모바일 메뉴"><a href="dump.html">DUMP</a><a href="environment.html">Making</a><a href="index.html#works">Works</a><a href="comic.html">Comics</a><a href="index.html#social">Social</a><a href="#contact">Contact ↗</a></nav></details>
+  </div>
+</header>
+<main class="wrap"><article class="making">
+    <div class="crumb"><a href="index.html">← 홈으로</a><a href="index.html#works">05 Works</a></div>
+    <h1>AI Asset Naming</h1>
+    <div class="meta">3DS MAX 2027.3 · PYTHON · PYSIDE6 · QWEN4 35B A3B (BASALT)</div>
+    <dl class="spec-grid">
+      <div><dt>개발 환경</dt><dd>3ds Max 2027.3 · Python · PySide6</dd></div>
+      <div><dt>로컬 AI 구동</dt><dd>Qwen4 35B A3B (<code>Basalt</code> · <code>qwen4-35b-a3b</code>, RTX 5070 Ti 16GB VRAM + SSD 오프로딩)</dd></div>
+      <div><dt>핵심 검증</dt><dd>고립·맥락 2뷰 분석 · 3,345개 노드 씬 · Undo / Redo · <code>MT_</code> 자동 머터리얼 연계</dd></div>
+    </dl>
+    <p class="body">복잡한 배경 씬에서 부품을 하나씩 찾아 이름을 붙이는 작업을 줄이기 위해 만든 3ds Max 플러그인입니다. Basalt 로컬 서버로 구동하는 Qwen4 35B A3B 모델이 부품의 고립 형상과 주변 맥락을 함께 분석해 이름을 제안하고, 작업자가 검토·승인한 항목만 한 번에 적용합니다.</p>
+    <figure class="sheet">
+      <img src="assets/img/ai-tool-ui.webp" alt="3ds Max에서 실행 중인 AI Asset Naming 플러그인 실제 사용 화면: Basalt Qwen4 35B A3B 연결, 접두사·분류 프롬프트, 계층 테이블, 고립·맥락 프리뷰와 3종 후보 제안 UI" width="1600" height="1154">
+      <figcaption><span>ACTUAL UI · 3DS MAX PLUGIN</span><span>Basalt · Qwen4 35B A3B 실행 및 승인 검토 화면</span></figcaption>
+    </figure>
+
+    <section class="chapter">
+      <div class="label">BACKGROUND &amp; LOCAL ARCHITECTURE</div>
+      <h2>제작 동기와 16GB VRAM 로컬 구동 설계</h2>
+      <p class="body">배경 에셋을 복제·조립하며 모델링하다 보면 <code>Box480</code>, <code>Box481</code>, <code>Object148</code>처럼 기본 이름이 정리되지 않은 채 쌓이기 쉽습니다. 이 상태로 Substance 3D Painter나 SketchUp으로 넘기면 어느 파트가 무엇인지 알 수 없어 일일이 눌러 확인해야 합니다. 모델링 흐름을 끊지 않고 먼저 작업한 뒤, 후반에 일괄 자동 네이밍하기 위해 이 플러그인을 제작했습니다.
+
+수백 개 부품의 이미지를 외부 상용 API로 호출하면 토큰 비용 부담이 커지므로 로컬 AI 기반으로 설계했습니다. 35B 규모 모델은 단일 RTX 5070 Ti(16GB VRAM)에 바로 올리기 어렵지만, <code>Basalt</code>로 <code>Qwen4 35B A3B</code>의 가중치를 SSD 오프로딩 방식으로 구동해 외부 API 비용 없이도 실무에 쓸 수 있는 정확도와 속도를 확보했습니다.</p>
+      <div class="pair-grid">
+        <figure>
+      <img src="assets/img/ai-fan-isolated.webp" alt="01 팬 단독 형상" width="512" height="512" loading="lazy">
+      <figcaption><span>01 · 고립 뷰</span><span>보호망 내부 팬 단독 형상</span></figcaption>
+    </figure>
+        <figure>
+      <img src="assets/img/ai-fan-context.webp" alt="02 보호망 안쪽에 장착된 팬" width="512" height="512" loading="lazy">
+      <figcaption><span>02 · 맥락 뷰</span><span>주변 구조·관계성까지 함께 분석</span></figcaption>
+    </figure>
+      </div>
+      <p class="body">보호망에 가려진 팬을 고립 뷰로 보면 날개 모양이 드러나고, 맥락 뷰로 주변 부품과의 연결 관계를 함께 보면 어느 장치의 부품인지 정확히 파악할 수 있습니다. 주황색은 이름을 바꿀 대상이며, 접두사(<code>Stair</code> · <code>Aircon_</code>)를 지정하면 부품 유형과 순번을 붙여 <code>Stair_Fan_01</code>, <code>Aircon_Grating_01</code> 같은 규격 이름을 제안합니다.</p>
+    </section>
+
+    <section class="chapter" id="scope">
+      <div class="label">01 / SCOPE &amp; CONTEXT</div>
+      <h2>계층 스캔과 이중 문맥 프롬프트</h2>
+      <p class="body">단일 오브젝트부터 중첩 그룹(<code>그룹 하위 포함</code>), 전체 씬까지 스캔 범위를 지정할 수 있습니다. 3ds Max에서 Attach로 결합된 메시는 하나의 파트로 인식하며, 스캔 테이블에서 계층 경로·현재 이름·기존 재질·검토 상태를 한눈에 확인합니다. 이미 정리된 이름은 기본 설정에서 보호합니다.
+
+정확한 추론을 위해 상단에 두 층위의 문맥을 함께 전달합니다.
+· 분류 프롬프트 — 배경 성격과 분류 기준(예: 산업 현장·군사시설·인더스트리얼 배경에서 배선·배관·설비·구조재를 실제 쓰임과 연결 기준으로 구분)
+· 씬 설명 &amp; 접두사 — 현재 선택한 그룹의 구체적 대상(예: <code>Aircon_</code> / 에어컨 실외기와 옥외설치 구조물들)</p>
+    </section>
+
+    <section class="chapter" id="review">
+      <div class="label">02 / REVIEW</div>
+      <h2>판별 근거 확인과 1클릭 후보 교체</h2>
+      <p class="body">행마다 고립·맥락 프리뷰 2장, 모델 신뢰도(예: <code>high</code>), 판별 근거 불릿(예: 격자 형태의 메시 구조 · 사각형 구멍이 반복된 형상 · 에어컨 실외기 측면 방진망)이 함께 표시됩니다.
+
+1순위 제안이 조금 어긋날 때도 직접 타이핑할 필요 없이 하단의 대안 후보 버튼(예: <code>Box480</code>에 대해 <code>Panel</code> · <code>Cover</code> · <code>Housing</code> 제시 → <code>Housing</code> 1클릭 교체)으로 즉시 수정하고 <code>다음</code> 버튼으로 연속 검토할 수 있습니다. 여러 부재가 연결된 프레임처럼 애매한 파트는 대안 이름을 직접 입력하거나 <code>선택 행 재분석</code>으로 다시 추론합니다.</p>
+      <div class="pair-grid">
+        <figure>
+      <img src="assets/img/ai-cable-context.webp" alt="주변 지지대와 함께 분석한 케이블 묶음 사례" width="512" height="512" loading="lazy">
+      <figcaption><span>케이블 묶음</span><span>주변 연결 기준 Cable 제안</span></figcaption>
+    </figure>
+        <figure>
+      <img src="assets/img/ai-frame-context.webp" alt="여러 부재가 연결된 지지 프레임 사례" width="512" height="512" loading="lazy">
+      <figcaption><span>지지 프레임</span><span>후보 선택·직접 수정 및 재분석 대상</span></figcaption>
+    </figure>
+      </div>
+      <details class="more-cases">
+        <summary>추가 사례 보기 · 장비함과 단독 형상</summary>
+        <p class="body">인접한 장비함과 구조물처럼 외형만으로는 용도가 애매한 부품도 고립 뷰와 맥락 뷰를 나란히 비교해 검토할 수 있습니다.</p>
+        <div class="pair-grid">
+          <figure>
+      <img src="assets/img/ai-box-alone.webp" alt="덮개와 고정 탭이 있는 장비함 단독 형상" width="512" height="512" loading="lazy">
+      <figcaption><span>장비함 · 고립</span><span>덮개와 고정 탭</span></figcaption>
+    </figure>
+          <figure>
+      <img src="assets/img/ai-box-context.webp" alt="인접 장비함 사이의 선택 대상 맥락 뷰" width="512" height="512" loading="lazy">
+      <figcaption><span>장비함 · 맥락</span><span>인접 장비함 사이의 선택 대상</span></figcaption>
+    </figure>
+        </div>
+        <div class="pair-grid">
+          <figure>
+      <img src="assets/img/ai-cable-alone.webp" alt="지지대를 제외한 케이블 단독 형상" width="512" height="512" loading="lazy">
+      <figcaption><span>케이블 · 고립</span><span>지지대를 제외한 케이블</span></figcaption>
+    </figure>
+          <figure>
+      <img src="assets/img/ai-frame-alone.webp" alt="수직 기둥과 수평 부재를 포함한 프레임 단독 형상" width="512" height="512" loading="lazy">
+      <figcaption><span>프레임 · 고립</span><span>수직 기둥과 수평 부재</span></figcaption>
+    </figure>
+        </div>
+      </details>
+    </section>
+
+    <section class="chapter" id="apply">
+      <div class="label">03 / APPLY &amp; HANDOFF</div>
+      <h2>승인 적용 · 실행 취소 · 후속 머터리얼 연계</h2>
+      <p class="body">행별 체크박스와 <code>입력한 행 모두 승인</code> · <code>승인 모두 해제</code>로 적용 범위를 확정하고, 하단 상태 바에서 스캔 수·승인 변경 수·승인 오류 수를 실시간으로 확인합니다. 승인한 이름을 수정하면 승인이 자동 해제되고, 중복 이름은 적용을 차단합니다.
+
+<code>승인된 이름 적용</code>으로 반영한 일괄 변경은 3ds Max의 Undo와 Redo로 한 번에 되돌리거나 다시 실행할 수 있습니다. 네이밍 정리가 끝나면 정리된 오브젝트 이름을 기준으로 <code>MT_</code> 접두사 머터리얼을 일괄 생성·할당하는 Auto Material Python 스크립트와 연계해 Substance 3D Painter 작업 준비까지 이어갑니다.</p>
+      <div class="scene-test">
+        <figure>
+      <img src="assets/img/ai-stairs.webp" alt="실제 테스트에 사용한 계단 그룹 · stair_total_grp" width="512" height="512" loading="lazy">
+      <figcaption><span>SCENE TEST</span><span>계단 그룹 · stair_total_grp</span></figcaption>
+    </figure>
+        <div class="principles">
+          <h3>3DS MAX / SCENE TEST</h3>
+          <strong class="test-stat">3,345개 노드 중 한 항목만 변경</strong>
+          <p>계단 그룹에서 194개 항목을 확인하고 승인한 한 항목의 이름만 변경했습니다.</p>
+          <p class="rename-code"><code>stair_outside → Stair_Outside_01</code></p>
+          <p>실행 취소(Undo)와 다시 실행(Redo)을 모두 확인했습니다. 원본 씬 파일은 저장하지 않았습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="tools">
+      <div class="label">OTHER PIPELINE TOOLS</div>
+      <h2>함께 만든 바이브코딩 도구</h2>
+      <div class="related-tools">
+        <a href="environment.html#video">
+          <span>UNREAL · PYTHON / BLUEPRINT</span>
+          <strong>Material Auto Setup &amp; 바퀴 자동 회전</strong>
+          <p>수백 종 ORM 텍스처–머터리얼 자동 연결 스크립트와 이동 거리 연동 블루프린트</p>
+        </a>
+        <a href="lancer.html">
+          <span>GPU · TRACKING EFFECT TOOL</span>
+          <strong>GlitchLab 4.6</strong>
+          <p>촬영 HUD · 특징점 추적 · 오브젝트 추적 박스를 실시간 적용하는 영상 이펙트 툴</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="actions"><a class="button primary" href="environment.html"><span>3D 제작 과정 보기</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3h13v13" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><a class="button" href="https://comic.naver.com/challenge/detail?titleId=830729&amp;no=11"><span>열역학적 죽음 11화 읽기</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3h13v13" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><a class="button" href="index.html#journal"><span>작업 기록</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3h13v13" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+  </article></main>
+<footer id="contact"><div class="wrap">
+  <h2>Contact <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3h13v13" fill="none" stroke="currentColor" stroke-width="2"/></svg></h2>
+  <p>만화를 그리고, 애니메이션 속 공간을 만듭니다.</p>
+  <div class="bar">
+    <a href="https://www.instagram.com/eastshine0001/">@eastshine0001 ↗</a>
+    <a href="https://www.artstation.com/eastshine">ArtStation ↗</a>
+    <a class="up" href="#top">맨 위로 ↑</a>
+  </div>
+</div></footer>
+</body>
+</html>
